@@ -1,114 +1,140 @@
-# 🏙️ INDORE SIM 2D
+# 🌆 INDORE SIM 2D
 
-**A 2D Open-World Life Simulation Game Inspired by Indore, India.**
+### An Open-World Indian City Life Simulator — Now With Multiplayer!
 
-Live your own life in a virtual version of Indore. Explore the city, interact with hundreds of NPCs, earn money, build your career, buy properties, drive vehicles, make friends, or choose a life of crime.
+**Explore Indore. Build your life. Make money. Drive vehicles. Interact with NPCs. Meet other players in one shared multiplayer world.**
 
-There are no fixed paths. Your life, your decisions.
+🌐 **Play Online:** https://indoresim.netlify.app/
 
 ---
 
 ## 🎮 About the Game
 
-INDORE SIM 2D is a browser-based open-world life simulator that brings the streets, landmarks, culture, and everyday lifestyle of Indore into a playable 2D environment.
+**Indore SIM 2D** is an open-world 2D life simulation game inspired by the city of Indore, India.
 
-Start as a newcomer with limited money and build your own life from scratch.
+Explore a large city, visit different locations, interact with NPCs, earn money, purchase vehicles, customize your character, and experience everyday city life.
 
-You can work different jobs, complete delivery missions, rent apartments, purchase properties, explore famous locations, interact with local residents, and experience the consequences of your decisions.
+But there's more: this isn't just a solo experience.
 
-The game combines life simulation, exploration, role-playing, driving, an economy system, and sandbox gameplay.
+The game features a **real-time multiplayer system** where multiple players can join the same shared world, see each other moving around, interact, exchange items, send money, travel together and experience the city at the same time.
 
-## ✨ Features
+Whether you want to explore the city, build your virtual wealth, drive around with friends or create chaos, the city is yours.
 
-### 🌆 Explore Indore
-- Large open-world map.
-- Explore locations inspired by real Indore landmarks.
-- Discover roads, buildings, parks, markets, and residential areas.
-- Explore Rajwada, Sarafa Bazaar, 56 Dukan, Vijay Nagar, Bhawarkuan, and more.
-- Interactive minimap and navigation system.
+## 🌐 Multiplayer System
 
-### 👥 Living NPC System
-- Hundreds of NPCs throughout the city.
-- Different characters, professions, appearances, and personalities.
-- Conversations inspired by everyday Indian life.
-- Interact with shopkeepers, students, teachers, auto drivers, vendors, and more.
-- Build friendships and maintain social connections.
+The game uses **Supabase Realtime** to connect players through a shared multiplayer world.
 
-### 💼 Jobs & Career
-Earn money through different activities:
-- Food and parcel delivery.
-- Cab driving.
-- Factory shifts.
-- Office and IT jobs.
-- Teaching and tutoring.
-- Freelance typing.
-- Shop and restaurant jobs.
-- Other location-based activities.
+### Multiplayer Features
 
-Earn experience, level up, and unlock better opportunities.
+- **Shared World:** Multiple players can join the same online world.
+- **Live Player Presence:** See other players moving around the city in real time.
+- **Character Synchronization:** Player positions, names, appearances, vehicles and activities are synchronized.
+- **Shared NPC Activity:** The host manages NPCs and traffic, then streams world updates to other players.
+- **Automatic Host Selection:** The oldest connected player becomes the host. If the host leaves, another player can take over.
+- **Player Interactions:** Interact with other players through different multiplayer activities.
+- **Send Money:** Transfer virtual money to online friends.
+- **Gift System:** Send gifts to other players.
+- **Weapon Gifting:** Give weapons and ammunition to online friends.
+- **Ride Together:** Get into another player's vehicle and travel with them.
+- **Vehicle Interaction:** Other players can interact with vehicles, including stealing unlocked parked vehicles.
+- **Multiplayer Combat:** Player attacks and damage events are synchronized.
+- **Online Notifications:** Receive updates about activities happening in the shared world.
 
-### 💰 Economy & Property
-- Manage your money.
-- Rent apartments and PG rooms.
-- Purchase houses, shops, warehouses, and commercial properties.
-- Collect weekly rental income.
-- Visit shops and purchase items.
-- Manage expenses and build your wealth.
+## 🏙️ Explore the City
 
-### 🚗 Vehicles & Driving
-- Explore the city using vehicles.
-- Drive and control your vehicles.
+Explore an Indian city environment featuring different neighborhoods, roads, buildings, shops and recognizable Indore-inspired locations.
+
+Discover places, travel around the city, visit shops and interact with the environment.
+
+## 🚗 Vehicles & Driving
+
+- Explore the city using different vehicles.
+- Purchase vehicles from the showroom.
+- Own and manage your garage.
+- Customize vehicle paint.
 - Monitor fuel and vehicle condition.
-- Use horns and vehicle controls.
-- Experience vehicle-related activities and missions.
+- Lock and unlock your vehicle.
+- Store and retrieve vehicles.
+- Travel with other online players.
 
-### 📱 In-Game Smartphone
-An interactive smartphone with multiple applications:
+## 👥 NPCs & City Life
 
-- Jobs and gigs.
-- Map and navigation.
-- Auto booking.
-- Food ordering.
-- Rentals and property management.
-- Banking.
-- Stock market.
-- Social applications.
-- Contacts and gifts.
-- Music and sound settings.
-- Wardrobe and emotes.
+The city includes NPCs that move around and participate in different activities.
 
-### 🚨 Crime & Police System
-Not every life has to be legal.
+- Interact with NPCs.
+- Talk to people.
+- Encounter different NPC behaviors.
+- Experience NPC reactions to crimes and combat.
+- Observe shared NPC activity across multiplayer sessions.
 
-- Commit crimes and take risks.
-- Attract police attention.
-- Escape from law enforcement.
-- Manage your wanted level.
-- Experience jail and bail systems.
-- Build a criminal record.
+## 💼 Jobs & Economy
 
-### ❤️ Life Simulation
-Your character has multiple survival and lifestyle stats:
+Build your virtual life and manage your money.
 
-- Health
-- Energy
-- Food
-- Mood
-- Experience
-- Level progression
+- Earn and spend virtual currency.
+- Explore jobs and activities.
+- Purchase vehicles and other items.
+- Buy properties and manage assets.
+- Build your net worth.
+- Send money to friends.
 
-Take care of your character while building your life.
+## 🔫 Crime & Combat
 
-### 🎭 Additional Activities
-- Emotes and character expressions.
-- Social interactions.
-- Races and challenges.
-- Music and sound effects.
-- Day and night atmosphere.
-- Weather system.
-- Saving and continuing your game.
+The game also includes crime and action mechanics.
 
----
+- Commit different crimes.
+- Increase your wanted level.
+- Escape from police.
+- Use weapons and ammunition.
+- Switch weapons using the weapon wheel.
+- Fight NPCs and other players.
+- Get arrested and experience jail mechanics.
+- Respawn after death.
+
+## 🎁 Gifts & Social Interactions
+
+Make your multiplayer experience more interactive.
+
+- Send roses, chocolates, flowers and other gifts.
+- Gift weapons to friends.
+- Transfer money.
+- Travel together.
+- Use character emotes.
+- Interact with online players.
+
+## 👕 Character Customization
+
+Customize your character's appearance with different options:
+
+- Hairstyles and hair colors.
+- Outfits and clothing.
+- Headwear and accessories.
+- Glasses and face art.
+- Shoes and other cosmetic items.
+- Special outfits and visual effects.
+
+## 📱 In-Game Smartphone
+
+Use the in-game smartphone to access different game features and activities.
+
+Explore the available apps and manage different aspects of your virtual life.
+
+## 📸 Photo Mode
+
+Capture moments from your virtual life with the in-game photo mode.
+
+Includes different visual filters and PNG image export.
+
+## 🌦️ Living World
+
+Experience a changing environment with features such as:
+
+- Day and night cycle.
+- Weather and rain.
+- Swimming.
+- Health, energy, hunger and mood systems.
+- Character progression and XP.
+- Different city areas and locations.
 
 ## 🎮 Controls
 
@@ -122,76 +148,72 @@ Take care of your character while building your life.
 | V | Enter / Exit Vehicle |
 | SPACE | Punch / Handbrake |
 | Q | Crime |
-| H | Vehicle Horn |
+| H | Horn |
 | L | Lock Vehicle |
-| F | Open Phone |
-| M | Open Map |
-| N | Toggle Music |
+| F | Smartphone |
+| M | Map |
+| N | Music |
 | J | Jobs |
 | P | Escape Police |
 | T | Emotes |
+| TAB | Weapon Wheel |
+| C | Switch Weapon |
+| G / Left Click | Fire |
+| R | Reload |
 
 ### Mobile
+
 - Virtual joystick for movement.
-- On-screen interaction buttons.
-- Context-sensitive vehicle and action controls.
-- Mobile-friendly interface.
-- Fullscreen support.
-- Landscape gameplay recommended.
+- Touchscreen action buttons.
+- Optimized touch controls.
+- Landscape orientation recommended.
 
----
+## 🛠️ Technology Stack
 
-## 🛠️ Built With
+- **HTML5** — Game structure.
+- **CSS3** — Interface and responsive design.
+- **JavaScript** — Game mechanics and logic.
+- **HTML5 Canvas** — 2D rendering.
+- **Supabase Realtime** — Multiplayer communication and synchronization.
+- **Local Storage** — Local game data and save functionality.
 
-- **HTML5** – Game structure.
-- **CSS3** – Interface and responsive styling.
-- **JavaScript** – Gameplay mechanics and simulation logic.
-- **HTML5 Canvas** – 2D game rendering.
-- **LocalStorage** – Local game saving and progress.
-- **Supabase JS** – Included client library for backend integration.
+## 🚀 Play the Game
 
----
+No installation required.
 
-## 🚀 How to Run
+Simply open the game in your browser:
 
-The game runs directly in a modern web browser.
+**https://indoresim.netlify.app/**
 
-1. Clone this repository:
+For the best experience, use a modern browser and a stable internet connection for multiplayer.
 
-   ```bash
-   git clone https://github.com/rxt1k/indore-sim-2d.git
-   ```
+## 💻 Run Locally
 
+1. Clone or download the project source code.
 2. Open the project folder.
+3. Open `index.html` in a modern web browser.
+4. Connect to the internet to use the multiplayer functionality.
 
-3. Open `index.html` in your browser.
+The game uses Supabase Realtime for online communication.
 
-4. Enter your character's name, choose your appearance, and start a new life!
+## 📱 Platform Support
 
-No installation is required for the basic browser version.
-
----
-
-## 🎯 Objective
-
-There is no single objective.
-
-Become a successful entrepreneur, a working professional, a property owner, a social personality, or someone who lives on the wrong side of the law.
-
-Explore, experiment, earn, spend, interact, and create your own story.
-
-**Welcome to Indore. Your life starts here.**
-
----
+- Desktop browsers
+- Android browsers
+- Touchscreen devices
 
 ## 👨‍💻 Developer
 
-**Developed by rit17k**
+**Developed by Ritik**
 
 - GitHub: https://github.com/rxt1k
 - Instagram: https://www.instagram.com/rit17k/
+- Live Game: https://indoresim.netlify.app/
 
 ---
 
-*INDORE SIM 2D — Not just a game. A whole life inside a city.*
+### ❤️ Welcome to Indore SIM 2D
 
+A city where you can build your own life, meet other players, explore together and create your own stories.
+
+**Your city. Your life. Your world.**
