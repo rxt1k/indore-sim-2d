@@ -2420,26 +2420,29 @@ let IZ=TOUCH?1.5:1.3;
 addEventListener('wheel',e=>{if(typeof INS!=='undefined'&&(INS||(S&&S.jail))&&e.target===cv)zoomBy(e.deltaY<0?1.1:1/1.1)},{passive:true});
 {const st=document.createElement('style');st.textContent=`
 body:not(.incar) #bH{display:none!important}
-#drv{display:none;--u:clamp(36px,10.5vmin,60px);--sr:env(safe-area-inset-right,0px);--sl:env(safe-area-inset-left,0px);--sb:env(safe-area-inset-bottom,0px)}
+#drv{display:none;--u:clamp(34px,10vmin,58px);--g:clamp(6px,1.8vmin,10px)}
 body.touch.incar #drv{display:block}
 body.touch.incar #joy{display:none!important}
-body.touch.incar .btn button{display:none!important}
-#drv button{position:fixed;z-index:3;color:#fff;border:2px solid #fff7;border-radius:calc(var(--u)*.3);background:#0f0b20e6;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none;font-size:calc(var(--u)*.26);letter-spacing:.5px;line-height:1.1;padding:0}
-#drv button small{display:block;font-size:calc(var(--u)*.19);font-weight:600;opacity:.85}
+body.touch.incar .btn{display:none!important}
+#drv *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#drv .cl{position:fixed;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:var(--g);bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#drvR{right:calc(10px + env(safe-area-inset-right,0px))}
+#drvL{left:calc(10px + env(safe-area-inset-left,0px));flex-direction:row!important;align-items:flex-end}
+#drv .rw{display:flex;gap:var(--g);align-items:flex-end;justify-content:flex-end}
+#drv button{border:2px solid #fff7;background:#0f0b20e6;color:#fff;font-weight:800;touch-action:none;user-select:none;-webkit-user-select:none;padding:0;line-height:1.1;font-size:calc(var(--u)*.26);border-radius:calc(var(--u)*.3);display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column}
 #drv button.on{filter:brightness(1.5);transform:scale(.95)}
-body.touch.incar #bH,body.touch.incar #bV,body.touch.incar #bA,body.touch.incar #bP{--u:clamp(36px,10.5vmin,60px);display:flex!important;position:fixed;align-items:center;justify-content:center;grid-area:auto!important;margin:0;z-index:3;width:calc(var(--u)*.85)!important;height:calc(var(--u)*.85)!important;font-size:calc(var(--u)*.22)!important;border-radius:50%}
-#stl,#str{width:calc(var(--u)*1.25);height:calc(var(--u)*1.25);bottom:calc(12px + var(--sb));font-size:calc(var(--u)*.6)!important}
-#stl{left:calc(10px + var(--sl))}#str{left:calc(18px + var(--sl) + var(--u)*1.25)}
-#gas{width:calc(var(--u)*1.3);height:calc(var(--u)*1.9);right:calc(10px + var(--sr));bottom:calc(12px + var(--sb));background:#1f9d57e6!important;font-size:calc(var(--u)*.3)!important}
-#brk{width:calc(var(--u)*1.3);height:calc(var(--u)*1.3);right:calc(18px + var(--sr) + var(--u)*1.3);bottom:calc(12px + var(--sb));background:#c0392be6!important}
-body.touch.incar #bA{right:calc(26px + var(--sr) + var(--u)*2.6);bottom:calc(12px + var(--sb))}
-body.touch.incar #bV{right:calc(18px + var(--sr) + var(--u)*1.3);bottom:calc(20px + var(--sb) + var(--u)*1.3)}
-body.touch.incar #bH{right:calc(10px + var(--sr));bottom:calc(20px + var(--sb) + var(--u)*1.9)}
-body.touch.incar #bP{right:calc(10px + var(--sr));bottom:calc(28px + var(--sb) + var(--u)*2.75)}
+#drv small{font-size:calc(var(--u)*.18);font-weight:600;opacity:.85}
+#drv .sm{width:calc(var(--u)*1.25);height:calc(var(--u)*1.1);font-size:calc(var(--u)*.34)}#drv .sm small{font-size:calc(var(--u)*.2)}
+#stl,#str{width:calc(var(--u)*1.35);height:calc(var(--u)*1.35);font-size:calc(var(--u)*.6)}
+#brk{width:calc(var(--u)*1.35);height:calc(var(--u)*1.35);background:#c0392be6!important}
+#gas{width:calc(var(--u)*1.35);height:calc(var(--u)*2);background:#1f9d57e6!important;font-size:calc(var(--u)*.3)}
+#xit{background:#2a5db0e6!important}
 `;document.head.appendChild(st);
- const d=document.createElement('div');d.id='drv';d.innerHTML='<button id="stl">◀</button><button id="str">▶</button><button id="brk">BRAKE<br><small>reverse</small></button><button id="gas">GAS</button>';document.body.appendChild(d);
+ const d=document.createElement('div');d.id='drv';d.innerHTML='<div id="drvL" class="cl"><button id="stl">◀</button><button id="str">▶</button></div><div id="drvR" class="cl"><div class="rw"><button class="sm" id="php">📱<small>PHONE</small></button><button class="sm" id="hrn">📣<small>HORN</small></button><button class="sm" id="xit">🚪<small>GET OUT</small></button></div><div class="rw"><button class="sm" id="hbk">🛑<small>HAND</small></button><button id="brk">BRAKE<small>reverse</small></button><button id="gas">GAS</button></div></div>';document.body.appendChild(d);
  const hold=(id,key)=>{const b=$(id),up=()=>{K[key]=0;b.classList.remove('on')};b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}K[key]=1;b.classList.add('on')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=up;b.oncontextmenu=e=>e.preventDefault()};
- hold('gas','w');hold('brk','s');hold('stl','a');hold('str','d')}
+ const press=(id,f)=>{const b=$(id);b.onpointerdown=e=>{e.preventDefault();b.classList.add('on');f()};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>b.classList.remove('on');b.oncontextmenu=e=>e.preventDefault()};
+ hold('gas','w');hold('brk','s');hold('stl','a');hold('str','d');hold('hbk',' ');
+ press('php',()=>{if(go&&!paused()&&!S.jail)phone()});press('hrn',()=>{if(go&&!paused())horn()});press('xit',()=>{if(go&&!paused())enterExit()})}
 setInterval(()=>{if(!S)return;const on=!!(go&&S.car&&!INS&&!S.jail);if(document.body.classList.contains('incar')!==on){document.body.classList.toggle('incar',on);if(!on){K.w=K.a=K.s=K.d=0}}const hb=$('bA');if(hb)hb.textContent=on?'HAND':'HIT';
  if(INS&&(S.dead||S.hp<=0))leaveIns()},150);
 
