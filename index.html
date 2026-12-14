@@ -440,7 +440,7 @@ function chatRoom(sc,nm){const pub=sc==='pub';nm=nm||CHT.names[sc]||'Player';
  $('chSnd').onclick=go_;
  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();go_()}else if(e.key==='Escape'){inp.blur()}});
  inp.addEventListener('keyup',e=>e.stopPropagation());inp.addEventListener('keypress',e=>e.stopPropagation())}
-function phBind(){bind('[data-p]',b=>{const k=b.dataset.p;phApp=1;phIn=0;if(HUBS[k])return hub(k);if(k==='chat')chatHome();else if(k==='set')settings();else if(k==='garage')garage();else if(k==='cam'){closeP();camMode()}else if(k==='diary')diary();else if(k==='fd')savings();else if(k==='sc')scPhone();else if(k==='bright'){closeP();brightness()}else if(k==='pets')petPhone();else if(k==='rename')renameMenu();else if(k==='beach')beachGps();else if(k==='ggun')gunGiftMenu();else if(k==='arms')gunGps();else if(k==='lock'){closeP();toggleLock()}else if(k==='gift')giftMenu();else if(k==='bail')bailMenu();else if(k==='gifts')giftShop();else if(k==='emo'){closeP();emoteMenu()}else if(k==='dev')devP();else if(k==='rich')richList();else if(k==='ward')wardrobe();else if(k==='find')jobFinder();else if(k==='fix')fixer();else if(k==='mus'){closeP();toggleMusic()}else if(k==='taxi')taxi();else if(k==='race')startRace(0);else if(k==='uw')underworld();else if(k==='snd'){muted^=1;toast(muted?'Sound off':'Sound on')}else if(k==='fuel'){closeP();const c=ownCar()||S.car;if(!c)return toast('You have no vehicle.');if(S.money<900)return toast('Roadside help costs ₹900.');S.money-=900;c.fuel=Math.max(c.fuel,50);c.hp=Math.max(c.hp,VT_[c.type].hp*.5);c.warn=0;toast('Mechanic patched it up. −₹900')}else if(k==='jobs')jobs();else if(k==='free')free();else if(k==='map')mapP();else if(k==='auto')autoMenu();else if(k==='save')save();else if(k==='clr'){closeP();clr()}else if(k==='yt')ytube();else if(k==='ig')insta();else if(k==='sk')stocks();else if(k==='rent')flats();else if(k==='prop')prop();else if(k==='shop')shop();else if(k==='ct')contacts();else if(k==='plr')playersApp();else if(k==='qm')quickMsg();else if(k==='drop'){closeP();dropGps()}
+function phBind(){bind('[data-p]',b=>{const k=b.dataset.p;phApp=1;phIn=0;if(HUBS[k])return hub(k);if(k==='chat')chatHome();else if(k==='set')settings();else if(k==='garage')garage();else if(k==='cam'){closeP();camMode()}else if(k==='diary')diary();else if(k==='fd')savings();else if(k==='sc')scPhone();else if(k==='bright'){closeP();brightness()}else if(k==='pets')petPhone();else if(k==='rename')renameMenu();else if(k==='beach')beachGps();else if(k==='ggun')gunGiftMenu();else if(k==='arms')gunGps();else if(k==='lock'){closeP();toggleLock()}else if(k==='gift')giftMenu();else if(k==='bail')bailMenu();else if(k==='gifts')giftShop();else if(k==='emo'){closeP();emoteMenu()}else if(k==='dev')devP();else if(k==='rich')richList();else if(k==='ward')wardrobe();else if(k==='find')jobFinder();else if(k==='fix')fixer();else if(k==='mus'){closeP();toggleMusic()}else if(k==='taxi')taxi();else if(k==='race')startRace(0);else if(k==='uw')underworld();else if(k==='snd'){muted^=1;toast(muted?'Sound off':'Sound on')}else if(k==='fuel'){closeP();const c=ownCar()||S.car;if(!c)return toast('You have no vehicle.');if(S.money<900)return toast('Roadside help costs ₹900.');S.money-=900;c.fuel=Math.max(c.fuel,50);c.hp=Math.max(c.hp,VT_[c.type].hp*.5);c.warn=0;toast('Mechanic patched it up. −₹900')}else if(k==='jobs')jobs();else if(k==='free')free();else if(k==='map')mapP();else if(k==='auto')autoMenu();else if(k==='save')save();else if(k==='clr'){closeP();clr()}else if(k==='yt')ytube();else if(k==='ig')insta();else if(k==='sk')stocks();else if(k==='rent')flats();else if(k==='prop')prop();else if(k==='shop')shop();else if(k==='ct')contacts();else if(k==='plr')playersApp();else if(k==='qm')quickMsg();
 else if(k==='bank')openP('Bank',`<h1 style="color:var(--g);margin:0 0 6px">${M(S.money)}</h1><p>${S.name} · Level ${S.lv} · Reputation ${S.rep}<br>Home: ${S.home||'None'}${S.rent?' · Rent '+M(S.rent)+'/wk (due day '+S.due+')':''}<br>Properties ${S.pr.length} · Shifts ${S.jobs} · Gigs ${S.deliv} · Friends ${S.friends} · Litter ${S.litter}<br>Fitness ${S.skill.fit|0} · Driving ${S.skill.drive|0} · Smarts ${S.skill.smart|0}<br>Criminal record ${S.record} · Crimes ${S.stats.crimes} · Jail visits ${S.stats.jailed}</p>`);
 else if(k==='food')swiggy();})}
 // Input
@@ -1327,7 +1327,7 @@ function mpStart(){
   .on('broadcast',{event:'ride'},({payload:p})=>{if(p&&p.to===MP.me&&S)toast(String(p.nm).slice(0,16)+' hopped into your vehicle 🚗')})
   .on('broadcast',{event:'it'},({payload:p})=>{if(p&&IT[p.i])IT[p.i].tk=1})
   .on('broadcast',{event:'lot'},({payload:p})=>{if(!p)return;const l=LOTS[p.li],s=l&&l.cars[p.si];if(s){s.car=null;s.wait=60}})
-  .on('broadcast',{event:'news'},({payload:p})=>{if(p&&go)toast(String(p.n).slice(0,16)+' '+String(p.m).slice(0,60))}).on('broadcast',{event:'ping'},({payload:p})=>{try{onPing(p)}catch(e){}}).on('broadcast',{event:'claim'},({payload:p})=>{try{onClaim(p)}catch(e){}}).on('broadcast',{event:'boom'},({payload:p})=>{try{onBoom(p)}catch(e){}})
+  .on('broadcast',{event:'news'},({payload:p})=>{if(p&&go)toast(String(p.n).slice(0,16)+' '+String(p.m).slice(0,60))}).on('broadcast',{event:'ping'},({payload:p})=>{try{onPing(p)}catch(e){}}).on('broadcast',{event:'unping'},({payload:p})=>{try{onUnping(p)}catch(e){}}).on('broadcast',{event:'boom'},({payload:p})=>{try{onBoom(p)}catch(e){}})
   .on('broadcast',{event:'pethit'},({payload:p})=>{if(p&&p.to===MP.me&&S)hurtMyPet(String(p.pid),cl(+p.d||0,0,200),String(p.nm||'Someone').slice(0,16))})
   .on('broadcast',{event:'chat'},({payload:p})=>chatRecv(p))
   .on('broadcast',{event:'bye'},({payload:p})=>{if(p)MP.others.delete(p.id)})
@@ -2608,7 +2608,7 @@ setInterval(()=>{if(!S)return;const on=!!(go&&S.car&&!INS&&!S.jail);if(document.
 const AX={p:[],wr:[],scar:[],burn:[],rings:[],flash:0,pings:new Map(),drop:null,claimed:{},seen:-1,dt:0,vbk:[],vbx:-1,vby:-1,vbn:-1,vbid:0,pingT:0};
 const DROP_P=900,DROP_T=300;
 const inVw=(x,y,m)=>x>vx0-m&&x<vx1+m&&y>vy0-m&&y<vy1+m;
-function apAdd(o){if(AX.p.length<420)AX.p.push(o)}
+const APMAX=TOUCH?180:420;function apAdd(o){if(AX.p.length<APMAX)AX.p.push(o)}
 function fireP(x,y,n){for(let i=0;i<n;i++)apAdd({k:'f',x,y,vx:R(-14,14),vy:R(-55,-20),l:R(.35,.75),m:.75,r:R(3,6.5)})}
 function smokeP(x,y,c){apAdd({k:'s',x,y,vx:R(-12,12),vy:R(-40,-14),l:R(1.2,2.4),m:2.4,r:R(5,9),c:c||'#34343a'})}
 function spark(x,y,n){for(let i=0;i<(n||5);i++){const a=R(0,6.283),v=R(60,170);apAdd({k:'k',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.3,m:.3,r:1})}}
@@ -2675,7 +2675,7 @@ const _drawLots=drawLots;drawLots=function(nt){_drawLots(nt);try{drawScorch();dr
 const _mini=mini;mini=function(){_mini();try{drawScreenFx()}catch(e){}};
 
 // ---------- ticking ----------
-function addonTick(dt){if(!go||!S||MG||INS)return;if(panel.classList.contains('o')&&!S.dead)return;apTick(dt);if(S.dead)return;burnTick(dt);wreckTick(dt);vehFx(dt);dropTick(dt);dropClaim()}
+function addonTick(dt){if(!go||!S||MG||INS)return;if(panel.classList.contains('o')&&!S.dead)return;apTick(dt);if(S.dead)return;burnTick(dt);wreckTick(dt);vehFx(dt)}
 function apTick(dt){const pp=AX.p;
  for(let i=pp.length-1;i>=0;i--){const q=pp[i];q.l-=dt;if(q.l<=0){pp[i]=pp[pp.length-1];pp.pop();continue}q.x+=q.vx*dt;q.y+=q.vy*dt;const k=q.k;
   if(k==='f'){const f=Math.pow(.15,dt);q.vx*=f;q.vy*=f;q.vy-=20*dt}
@@ -2720,24 +2720,26 @@ function dropGps(){if(!AX.drop){toast(dropInfo());return}S.route={x:AX.drop.x,y:
 // ---------- multiplayer extras ----------
 function pingHere(){const now=performance.now();if(!S||!go||S.dead||S.jail||INS)return;if(now-AX.pingT<3000)return toast('Wait a moment before pinging again.');if(!MP.ok)return toast('Offline. Pings need a connection.');
  AX.pingT=now;AX.pings.set(MP.me,{x:S.x,y:S.y,n:S.name,t:now});mpSend('ping',{id:MP.me,n:String(S.name).slice(0,16),x:S.x|0,y:S.y|0});toast('📍 Location pinged to everyone online');closeP()}
-function onPing(p){if(!p||!p.id||p.id===MP.me||!S)return;const x=+p.x,y=+p.y;if(!isFinite(x)||!isFinite(y))return;const n=String(p.n||'Player').replace(/[<>&"']/g,'').slice(0,16);AX.pings.set(String(p.id),{x:cl(x,0,WW),y:cl(y,0,WH),n,t:performance.now()});toast('📍 '+n+' pinged a location · follow the cyan arrow')}
+function unping(){AX.pings.clear();AX.hideT=performance.now();mpSend('unping',{id:MP.me});toast('📍 Pings cleared');closeP()}
+function onUnping(p){if(p&&p.id)AX.pings.delete(String(p.id))}
+function onPing(p){if(!p||!p.id||p.id===MP.me||!S)return;const x=+p.x,y=+p.y;if(!isFinite(x)||!isFinite(y))return;const n=String(p.n||'Player').replace(/[<>&"']/g,'').slice(0,16);if(AX.hideT&&performance.now()-AX.hideT<12000)return;AX.pings.set(String(p.id),{x:cl(x,0,WW),y:cl(y,0,WH),n,t:performance.now()});toast('📍 '+n+' pinged a location · follow the cyan arrow')}
 function onClaim(p){if(p&&isFinite(+p.slot)){AX.claimed[+p.slot]=1;if(AX.drop&&AX.drop.slot===+p.slot)AX.drop=null;if(S&&S.route&&S.route.n==='Supply drop'&&!AX.drop)S.route=null}}
 function onBoom(p){if(!p||!S||!go||INS)return;const x=+p.x,y=+p.y,s=cl(+p.s||1,.5,2);if(!isFinite(x)||!isFinite(y))return;boomFx(x,y,s,false);
  const d=Math.hypot(S.x-x,S.y-y),r=105*s,f=Math.max(0,1-d/r);
  if(f>0&&!S.dead&&!S.jail&&!(S.shield>0)&&ST.ff){if(S.car)damage(45*f);else{S.lastHit='an exploding car';S.hp=clamp100(S.hp-50*f)}}}
 function playersApp(){const L=[...MP.others.values()];
  let h='<p class="sub">'+(MP.ok?'🟢 '+(L.length+1)+' online':'⚪ Offline · multiplayer needs a connection')+'</p>';
- h+='<div class="it"><div><b>📍 Ping my location</b><small>Friends see a marker for 12 seconds · press U</small></div><button class="a" id="pgp">Ping</button></div>';
- h+='<div class="it"><div><b>📦 Supply drop</b><small>'+dropInfo()+'</small></div><button class="a" id="pgd">GPS</button></div>';
+ h+='<div class="it"><div><b>📍 Ping my location</b><small>Friends see a marker for 12 seconds · press U</small></div><button class="a" id="pgp">Ping</button></div><div class="it"><div><b>🚫 Unping</b><small>Remove your ping and hide all pings on your screen</small></div><button class="a" id="pgu">Unping</button></div>';
+ 
  h+=L.length?L.map((o,i)=>'<div class="it" style="flex-wrap:wrap"><div style="flex:1;min-width:120px"><b>'+esc(o.name)+'</b><small>'+Math.round(dd(S,o)/6)+' m'+(o.jail?' · ⛓ jail':o.h>0?' · '+'★'.repeat(o.h):o.sl?' · 💤 asleep':'')+(o.mob?' · ['+esc(o.mob.n)+']':'')+'</small></div><div><button class="a s" data-pg="'+i+'">GPS</button><button class="a s" data-pt="'+i+'">⚡ Go</button></div></div>').join(''):'<p class="sub">No other players online right now.</p>';
  openP('🌐 Players',h);
- $('pgp').onclick=()=>pingHere();$('pgd').onclick=()=>dropGps();
+ $('pgp').onclick=()=>pingHere();$('pgu').onclick=()=>unping();
  bind('[data-pg]',b=>{const o=L[+b.dataset.pg];if(!o||!MP.others.has(o.id))return toast('They went offline.');S.route={x:o.x,y:o.y,bx:o.x,by:o.y,n:o.name};closeP();toast('GPS set to '+o.name)});
  bind('[data-pt]',b=>{const o=L[+b.dataset.pt];if(!o||!MP.others.has(o.id))return toast('They went offline.');jumpTo({x:o.x,y:o.y,n:o.name})})}
 const QM=['Need backup! 🚨','Meet me at my location 📍','Good game! 👏','Haha 😂','Run!! 🏃','Thanks, dost! 🙏','Anyone up for a race? 🏁','Let us form a gang 🕶'];
 function quickMsg(){openP('💬 Quick chat','<p class="sub">Tap to say it to everyone. It shows above your head.</p>'+QM.map((t,i)=>'<div class="it"><b>'+t+'</b><button class="a" data-qm="'+i+'">Say</button></div>').join(''));
  bind('[data-qm]',b=>{if(chSend('pub',QM[+b.dataset.qm]))closeP()})}
-APPALL.push(['plr','🌐','Players','#9fe0c0'],['qm','💬','Quick chat','#b8e0d0'],['drop','📦','Supply drop','#f4d08a']);HUBS.hsoc[1].push('plr','qm','drop');
+APPALL.push(['plr','🌐','Players','#9fe0c0'],['qm','💬','Quick chat','#b8e0d0']);HUBS.hsoc[1].push('plr','qm');
 addEventListener('keydown',e=>{try{if(!go||!S||e.repeat||String(e.key).toLowerCase()!=='u')return;if(e.target&&e.target.tagName==='INPUT')return;if(paused()||wheelOpen())return;pingHere()}catch(x){}});
 
 // ---------- drawing ----------
@@ -2781,7 +2783,7 @@ function drawAP(){
   else if(k==='d'||k==='c'){cx.globalAlpha=Math.min(1,a*2);cx.save();cx.translate(q.x,q.y);cx.rotate(q.rot);cx.fillStyle=q.c;if(k==='d')cx.fillRect(-q.r,-q.r*.5,q.r*2,q.r);else cx.fillRect(-2,-1,4,2.2);cx.restore()}
   else if(k==='k'){cx.globalAlpha=a;cx.strokeStyle='#ffd27a';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(q.x,q.y);cx.lineTo(q.x-q.vx*.04,q.y-q.vy*.04);cx.stroke()}}
  cx.globalAlpha=1}
-function drawAddons(){drawSky2();drawDrop();drawPings();drawAP();cx.globalAlpha=1}
+function drawAddons(){if(!TOUCH)drawSky2();drawPings();drawAP();cx.globalAlpha=1}
 function drawScreenFx(){if(AX.flash>.01){cx.fillStyle='rgba(255,226,170,'+Math.min(.7,AX.flash)+')';cx.fillRect(0,0,VW,VH)}
  const c=S.car;if(c&&c.burn>0){cx.fillStyle='rgba(255,80,20,'+(.12+.1*Math.sin(tm*12))+')';cx.fillRect(0,0,VW,VH);cx.font='bold 18px system-ui';cx.textAlign='center';cx.fillStyle='#ffd23a';cx.strokeStyle='#000';cx.lineWidth=4;const t='🔥 VEHICLE ON FIRE · GET OUT '+Math.ceil(c.burn)+'s';cx.strokeText(t,VW/2,VH*.3);cx.fillText(t,VW/2,VH*.3)}}
 
