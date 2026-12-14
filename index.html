@@ -2787,4 +2787,56 @@ function drawAddons(){if(!TOUCH)drawSky2();drawPings();drawAP();cx.globalAlpha=1
 function drawScreenFx(){if(AX.flash>.01){cx.fillStyle='rgba(255,226,170,'+Math.min(.7,AX.flash)+')';cx.fillRect(0,0,VW,VH)}
  const c=S.car;if(c&&c.burn>0){cx.fillStyle='rgba(255,80,20,'+(.12+.1*Math.sin(tm*12))+')';cx.fillRect(0,0,VW,VH);cx.font='bold 18px system-ui';cx.textAlign='center';cx.fillStyle='#ffd23a';cx.strokeStyle='#000';cx.lineWidth=4;const t='🔥 VEHICLE ON FIRE · GET OUT '+Math.ceil(c.burn)+'s';cx.strokeText(t,VW/2,VH*.3);cx.fillText(t,VW/2,VH*.3)}}
 
+
+// ===== v8 NPC REALISM: panic, crowds, dodging, witnesses, chatter, umbrellas, phones =====
+const AN={gl:[],t1:0,t2:0,t3:0,t4:0,shotT:0};
+const npcBusy=n=>n.z||n.dead>0||n.down>0||n.fight>0||n.flee>0||n.stun>0||n.act||n.cp;
+function npcFlee(n,v,x,y){if(MP.ok&&!MP.host)npcAct(n,'flee',v);else npcApply(n,'flee',v,x,y,MP.me)}
+// gunfire: nearby people scream and run, the further ones turn and stare
+const _spawnShot=spawnShot;spawnShot=function(x,y,a,g,real){const r=_spawnShot.apply(this,arguments);
+ try{const now=performance.now();if(now-AN.shotT>350&&S&&Math.hypot(x-S.x,y-S.y)<900){AN.shotT=now;let k=0;
+  for(const n of NP){if(k>40)break;if(npcBusy(n)||Math.abs(n.x-x)>420||Math.abs(n.y-y)>420)continue;const d=Math.hypot(n.x-x,n.y-y);if(d>420)continue;k++;
+   if(d<260||Math.random()<.5){npcFlee(n,R(4,7),x,y);if(Math.random()<.5)say(n,P(['Goli chal rahi hai!','Bhaago!','Bachao!','Gun! Gun!']),1.8)}else if(Math.random()<.4)say(n,P(['Woh kya tha?','Kisne goli chalayi?']),1.6)}}}catch(e){}
+ return r};
+// panic spreads: people close to a fleeing person start running too
+function npcPanic(){let k=0;for(const a of NP){if(!(a.flee>0)||a.z||Math.abs(a.x-S.x)>600||Math.abs(a.y-S.y)>450)continue;if(++k>14)break;
+ for(const b of NP){if(b===a||npcBusy(b)||Math.abs(b.x-a.x)>110||Math.abs(b.y-a.y)>110)continue;if(Math.random()<.35){npcFlee(b,R(2.5,4.5),a.ffx??a.x,a.ffy??a.y);if(Math.random()<.3)say(b,P(NPLINES.flee),1.5)}}}}
+// bystanders: some rush to help a fallen person, others run from a body
+function npcCrowd(){let v=0;for(const d of NP){if(d.z||!(d.down>1.5||d.dead>0)||Math.abs(d.x-S.x)>500||Math.abs(d.y-S.y)>400)continue;if(++v>4)break;let k=0;
+ for(const n of NP){if(n===d||npcBusy(n)||n.tr||n.gth||Math.abs(n.x-d.x)>170||Math.abs(n.y-d.y)>170)continue;if(k>=2)break;
+  if(d.dead>0&&Math.random()<.6){k++;npcFlee(n,R(4,7),d.x,d.y);say(n,P(['Murder! Murder!','Usko maar diya!','Police ko bulao!']),2)}
+  else if(Math.random()<.55){k++;n.gth={x:d.x+R(-26,26),y:d.y+R(-26,26),t:R(6,10)};AN.gl.push(n);say(n,P(['Arre! Kya hua?','Are you okay?','Kisi ko bulao!']),2)}}}}
+// people jump out of the way of a speeding car before it hits them
+function npcDodge(){const c=S.car;if(!c||Math.abs(c.v)<170)return;const fx=Math.cos(c.a)*Math.sign(c.v),fy=Math.sin(c.a)*Math.sign(c.v);
+ for(const n of NP){if(n.z||n.down>0||n.dead>0||n.flee>0||n.fight>0)continue;const dx=n.x-c.x,dy=n.y-c.y;if(Math.abs(dx)>130||Math.abs(dy)>130)continue;const d=Math.hypot(dx,dy);if(d>130||d<1)continue;
+  if((dx*fx+dy*fy)/d>.45){npcFlee(n,1.4,c.x,c.y);if(Math.random()<.25)say(n,P(['Arre dekh ke!','Hatt!','Pagal hai kya!','Dhire chalao!']),1.2)}}}
+// small talk that fits the moment
+function npcTalk(){const h=hr();let pool;if(S.heat>=2)pool=['Police aa rahi hai!','Yeh kya ho raha hai?','Door raho usse!'];
+ else if(S.rain)pool=['Baarish ho rahi hai!','Chai pine chalein?','Chhata laaya kya?','Sab geela ho gaya'];
+ else if(S.car&&Math.abs(S.car.v)>200)pool=['Dhire chalao!','Kya gaadi hai!','Itni speed?'];
+ else if(h>=23||h<5)pool=['Itni raat ko?','Neend aa rahi hai','Ghar jaana hai yaar'];
+ else if(h<10)pool=['Good morning!','Poha ready hai?','Office late ho raha hai'];
+ else if(h>=17&&h<21)pool=['Chai ka time!','Sarafa chalein?','Shaam ho gayi'];
+ else pool=['Aur batao','Garmi bahut hai','Sab theek?'];
+ const c=[];for(const n of NP){if(!n.z&&!npcBusy(n)&&!(n.bt0>0)&&Math.abs(n.x-S.x)<150&&Math.abs(n.y-S.y)<150)c.push(n)}
+ if(c.length)say(P(c),P(pool),2.2)}
+function npcFx(dt){const t=performance.now();
+ // gatherers walk to the fallen person and wait
+ for(let i=AN.gl.length-1;i>=0;i--){const n=AN.gl[i],g=n.gth;if(!g||npcBusy(n)&&!(n.chat>0)||(g.t-=dt)<=0){if(n.gth){n.gth=null;n.chat=0}AN.gl[i]=AN.gl[AN.gl.length-1];AN.gl.pop();continue}
+  n.chat=.3;n.bt0=2;if(Math.hypot(n.x-g.x,n.y-g.y)>30){step(n,g.x,g.y,72,dt);n._gw=(n._gw||0)+dt*1.8;n.w=n._gw}else if(Math.random()<dt*.35)say(n,P(['Ambulance bulao!','Hello? Hello?!','Hey, wake up!','Kisne kiya ye?']),2)}
+ if(t-AN.t1>400){AN.t1=t;if(!paused()&&!INS){npcPanic()}}
+ if(t-AN.t2>900){AN.t2=t;if(!paused()&&!INS)npcCrowd()}
+ if(t-AN.t3>180){AN.t3=t;if(!paused()&&!INS)npcDodge()}
+ if(t-AN.t4>5500){AN.t4=t;if(!paused()&&!INS&&!S.dead)npcTalk()}}
+const _npcs=npcs;npcs=function(dt){_npcs(dt);try{npcFx(dt)}catch(e){}};
+// visuals: umbrellas in the rain, phones in hand, alert marks
+const UMB=['#e8503a','#3a7be8','#2fb36a','#8a4be0','#e8b43a','#222'];
+function drawNpcFx(){if(INS)return;let k=0;const rain=S.rain,now=tm;
+ for(const n of NP){if(n.z||n.dead>0||!inVw(n.x,n.y,24))continue;if(++k>70)break;
+  if(n.flee>0&&!(n.down>0)){cx.font='bold 13px system-ui';cx.textAlign='center';cx.fillStyle='#ff4b3a';cx.strokeStyle='#000';cx.lineWidth=3;const y=n.y-22+Math.sin(now*14+n.k)*1.5;cx.strokeText('!',n.x,y);cx.fillText('!',n.x,y)}
+  else if(n.gth&&!(n.down>0)){cx.font='bold 12px system-ui';cx.textAlign='center';cx.fillStyle='#ffd23a';cx.strokeStyle='#000';cx.lineWidth=3;cx.strokeText('?',n.x,n.y-22);cx.fillText('?',n.x,n.y-22)}
+  else if(rain&&!(n.down>0)&&!n.fight){const c=UMB[n.k%UMB.length];cx.fillStyle=c;cx.beginPath();cx.arc(n.x,n.y-1,9,0,7);cx.fill();cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=1;cx.beginPath();for(let i=0;i<4;i++){const a=i*Math.PI/4;cx.moveTo(n.x+Math.cos(a)*9,n.y-1+Math.sin(a)*9);cx.lineTo(n.x-Math.cos(a)*9,n.y-1-Math.sin(a)*9)}cx.stroke()}
+  else if(!(n.w>0)&&!(n.down>0)&&n.k%4===0&&!n.fight){const g=.55+.25*Math.sin(now*3+n.k);cx.fillStyle='rgba(120,200,255,'+g*.35+')';cx.beginPath();cx.arc(n.x+4*(n.dir||1),n.y-2,6,0,7);cx.fill();cx.fillStyle='#bfe8ff';cx.fillRect(n.x+3*(n.dir||1),n.y-4,3,4)}}
+ cx.globalAlpha=1}
+const _dA=drawAddons;drawAddons=function(){_dA();try{drawNpcFx()}catch(e){}};
 })();</script></body></html>
